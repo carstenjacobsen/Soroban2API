@@ -21,7 +21,55 @@ Exposing Soroban smart contract functions as REST API endpoints makes integratio
 **AI Agents**: Being able to call Soroban smart contract functions as REST APIs makes integration with AI agents a lot easier. A part of this project is an MCP server that plugs into Claude, and with it installed, you can query payments and account balances just by prompting Claude. See more in the MCP section of this README. 
 
 
-## Demo
+
+
+
+## 1. Soroban2API Service
+Turn a Soroban smart contract into a JSON HTTP API. The contract declares its
+own endpoints with `contractmeta!()`; Soroban2API reads them from the WASM and
+serves them. 
+
+Adding `contractmeta!()` to the smart contract will not impact performance or functionality, and it provides full control over which functions are exposed as API endpoints, and how. It also makes Soroban2API fully agnostic with no endpoint configuration needed.
+
+### 1.1. How to use
+
+
+### Example
+This is a simple example of how the Hello World function `hello()` can be exposed as a `GET` endpoint with `to` as a parameter - e.g. `/hello/there`:
+
+```rust
+contractmeta!(key = "hello/:to", val = "GET");
+
+pub fn hello(env: Env, to: String) -> Vec<String> {
+    vec![&env, String::from_str(&env, "Hello"), to]
+}
+```
+
+
+
+
+
+
+
+Test:
+
+```bash
+$ curl localhost:8080/hello/there
+["Hello","there"]
+```
+
+
+
+
+
+## 2. MCP
+
+
+### 2.1. How to use
+
+
+
+## 3. Demo
 Soroban2API is deployed with the `payments` demo contract as a serverless instance on Google Cloud for demo purposes. The endpoint is `https://soroban2api-885646211652.us-west1.run.app`. You can make requests with Postman, other API tools or using CURL. 
 
 ### Endpoints
@@ -64,54 +112,6 @@ $ curl -X GET https://soroban2api-885646211652.us-west1.run.app/balance/GC5LUKNZ
 
 {"account":"GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4","stroops":99061720511,"xlm":"9906.1720511"}
 ```
-
-
-
-## Soroban2API Service
-Turn a Soroban smart contract into a JSON HTTP API. The contract declares its
-own endpoints with `contractmeta!()`; Soroban2API reads them from the WASM and
-serves them. 
-
-Adding `contractmeta!()` to the smart contract will not impact performance or functionality, and it provides full control over which functions are exposed as API endpoints, and how. It also makes Soroban2API fully agnostic with no endpoint configuration needed.
-
-### How to use
-
-
-### Example
-This is a simple example of how the Hello World function `hello()` can be exposed as a `GET` endpoint with `to` as a parameter - e.g. `/hello/there`:
-
-```rust
-contractmeta!(key = "hello/:to", val = "GET");
-
-pub fn hello(env: Env, to: String) -> Vec<String> {
-    vec![&env, String::from_str(&env, "Hello"), to]
-}
-```
-
-
-
-
-
-
-
-Test:
-
-```bash
-$ curl localhost:8080/hello/there
-["Hello","there"]
-```
-
-
-
-
-
-## MCP
-
-
-### How to use
-
-
-
 
 
 
