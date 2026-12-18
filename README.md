@@ -48,7 +48,7 @@ pub fn hello(env: Env, to: String) -> Vec<String> {
 
 **1.1.2. Set environment variables**
 
-Set the signing address, this is also the address that the `payments` example contract will transfer funds in XLM from. Also set the C-address or the hash of the smart contract you want to use. If you want to use one of the deployed contracts in this repo, feel free to do so, they are all deployed on testnet:
+Set the signing address (you can setup one [here](https://lab.stellar.org/account/create)), this is also the address that the `payments` example contract will transfer funds in XLM from. Also set the C-address or the hash of the smart contract you want to use. If you want to use one of the deployed contracts in this repo, feel free to do so, they are all deployed on testnet:
 
 - **payments**: CD5W5SMG5TSXFLPLX5ATHDFF7FZSTCDVNLKFB5U3HYF6M2U6F4DWBT5I
 - **polls**: CB7KLPXTBJN4THKYPQQHPTK36ZZIOTSB6IPYMBH6HQMMFTQYBNRHSBYH
