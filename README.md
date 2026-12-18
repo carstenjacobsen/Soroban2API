@@ -29,7 +29,7 @@ Send a payment to your testnet account. For security and liability reasons the s
 curl -X POST https://soroban2api-885646211652.us-west1.run.app/payments \
   -d '{"to": <YOUR-TESTNET-ADDRESS>, "from": "GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4", "amount": 150000000, "memo": "Test Payment #1"}' 
 
-  3     // Payment ID
+3     // Payment ID
 ```
 
 Get all payments:
