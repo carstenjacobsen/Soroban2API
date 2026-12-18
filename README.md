@@ -1,6 +1,13 @@
 # Soroban2API
+> [!CAUTION]
+> This project is currently at an experimental stage and is not recommended for production applications and/or Mainnet applications. 
+> [!WARNING]
+> The API endpoints currently don't support any type of authentication, so all API endpoints will respond to unauthenticated requests. Use with caution!
+
 
 This project 
+
+
 
 
 ## Demo
@@ -28,7 +35,8 @@ curl -X POST https://soroban2api-885646211652.us-west1.run.app/payments \
 
 Get all payments:
 ```bash
-curl -X GET https://soroban2api-885646211652.us-west1.run.app/payments   
+curl -X GET https://soroban2api-885646211652.us-west1.run.app/payments
+
 {"payments":[{"amount":150000000,"from":"GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4","id":3,"ledger":6311804,"memo":"Test Payment #1","timestamp":1797582675,"to":"GCEY52EMPT6XLA5XBNK5ZWRN76MHGZXRDUSUIJOBT3DCMCDR7ZBBS4JN"}, ...],"total":3}
 ```
 
@@ -36,11 +44,15 @@ Get the payment details for a specific payment ID (in this case ID = 3):
 ```bash
 curl -X GET https://soroban2api-885646211652.us-west1.run.app/payments/3
 
-{"amount":150000000,"from":"GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4","id":3,"ledger":6311804,"memo":"Test Payment #1","timestamp":1797582675,"to":"GCEY52EMPT6XLA5XBNK5ZWRN76MHGZXRDUSUIJOBT3DCMCDR7ZBBS4JN"}
+{"amount":150000000,"from":"GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4","id":3,"ledger":6311804,"memo":"Test Payment #1","timestamp":1797582675,"to":"GCEY..."}
 ```  
 
+Get the balance of an account (G- or C-address):
+```bash
+curl -X GET https://soroban2api-885646211652.us-west1.run.app/balance/GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4
 
-
+{"account":"GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4","stroops":99061720511,"xlm":"9906.1720511"}
+```
 
 
 
