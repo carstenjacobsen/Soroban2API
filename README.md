@@ -34,7 +34,7 @@ Adding `contractmeta!()` to the smart contract will not impact performance or fu
 ### 1.1. How to use
 
 
-### Example
+### 1.2. Example
 This is a simple example of how the Hello World function `hello()` can be exposed as a `GET` endpoint with `to` as a parameter - e.g. `/hello/there`:
 
 ```rust
