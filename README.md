@@ -34,7 +34,7 @@ Adding `contractmeta!()` to the smart contract will not impact performance or fu
 ### 1.1. How to deploy
 Deploying Soroban2API is a three step process. First add `contractmeta!()` to the smart contract, then set the signer address and the smart contract C-address or hash, and then run Soroban2API with `cargo run`, use the docker version or deploy it to your favorite host.
 
-**Add `contractmeta!()`**
+**1.1.1. Add `contractmeta!()`**
 
 This is a simple example of how the Hello World function `hello()` can be exposed as a `GET` endpoint with `to` as a parameter - e.g. `/hello/there`:
 
@@ -46,9 +46,13 @@ pub fn hello(env: Env, to: String) -> Vec<String> {
 }
 ```
 
-**Set environment variables**
+**1.1.2. Set environment variables**
 
-Set the signing address, this is also the address that the `payments` example contract will transfer funds in XLM from. Also set the C-address or the hash of the smart contract you want to use.
+Set the signing address, this is also the address that the `payments` example contract will transfer funds in XLM from. Also set the C-address or the hash of the smart contract you want to use. If you want to use one of the deployed contracts in this repo, feel free to do so, they are all deployed on testnet:
+
+- **payments**: CD5W5SMG5TSXFLPLX5ATHDFF7FZSTCDVNLKFB5U3HYF6M2U6F4DWBT5I
+- **polls**: CB7KLPXTBJN4THKYPQQHPTK36ZZIOTSB6IPYMBH6HQMMFTQYBNRHSBYH
+- **hello**: CBLD7SOYLHG6LTMS5NX55TFHD36XCTORLGXUGTBDQRX4PE7AMW52MMD6
 
 ```bash
 cp .env.example .env && chmod 600 .env
@@ -57,7 +61,7 @@ SOROBAN2API_SOURCE_SECRET=S...        (stellar keys secret my-key)
 CONTRACT_ADDRESS_OR_HASH=C...
 ```
 
-
+**1.1.3. 
 
 
 
