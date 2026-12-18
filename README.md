@@ -68,9 +68,30 @@ curl -X GET https://soroban2api-885646211652.us-west1.run.app/balance/GC5LUKNZQE
 
 
 ## Soroban2API Service
+Turn a Soroban smart contract into a JSON HTTP API. The contract declares its
+own endpoints with `contractmeta!()`; Soroban2API reads them from the WASM and
+serves them. 
 
+Adding `contractmeta!()` to the smart contract will not impact performance or functionality, and it provides full control over which functions are exposed as API endpoints, and how. It also makes Soroban2API fully agnostic with no endpoint configuration needed.
 
 ### How to use
+
+
+```rust
+contractmeta!(key = "hello/:to", val = "GET");
+
+pub fn hello(env: Env, to: Symbol) -> Vec<Symbol> {
+    vec![&env, symbol_short!("Hello"), to]
+}
+```
+
+```
+$ curl localhost:8080/hello/there
+["Hello","there"]
+```
+
+
+
 
 
 ## MCP
