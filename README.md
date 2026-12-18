@@ -4,7 +4,17 @@
 
 # Soroban2API
 
-This project 
+**Soroban2API** turns any Stellar Soroban smart contract into a REST API without extra glue code.
+
+You point it at a contract address or WASM hash. It reads the routes declared in the contract with `contractmeta!` (for example `key="GET /polls/:id"`) and serves them over HTTP:
+
+- **Arguments** are filled in from path parameters, the query string or a JSON body. They're converted to Soroban types using the contract's own spec.
+- **Results** come back as plain JSON: structs become objects, enums become names, and large integers become strings.
+- **Reads (`GET`)** are simulated, so they're free and nothing is signed.
+- **Writes (`POST`/`PUT`/`DELETE`)** are signed with a key from `.env`, submitted to the network and confirmed. The transaction hash is returned in a response header.
+- **Contract errors** come back by name (for example `422 AmountTooLarge`). A call that needs another account's signature is refused with a 403 before any fee is spent.
+
+It's written in Rust with axum and comes with three example contracts: hello, polls and XLM payments. It ships as a Docker image and runs on Google Cloud Run, where the signing key is mounted from Secret Manager.
 
 
 
