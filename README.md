@@ -32,7 +32,7 @@ serves them.
 Adding `contractmeta!()` to the smart contract will not impact performance or functionality, and it provides full control over which functions are exposed as API endpoints, and how. It also makes Soroban2API fully agnostic with no endpoint configuration needed.
 
 ### 1.1. How to deploy
-Deploying Soroban2API is a three step process. First add `contractmeta!()` to the smart contract, then set the signer address and the smart contract C-address or hash, and then run Soroban2API with `cargo run`.
+Deploying Soroban2API is a three step process. First add `contractmeta!()` to the smart contract, then set the signer address and the smart contract C-address or hash, and then run Soroban2API with `cargo run`, use the docker version or deploy it to your favorite host.
 
 **Add `contractmeta!()`**
 
@@ -47,6 +47,7 @@ pub fn hello(env: Env, to: String) -> Vec<String> {
 ```
 
 **Set environment variables**
+
 Set the signing address, this is also the address that the `payments` example contract will transfer funds in XLM from. Also set the C-address or the hash of the smart contract you want to use.
 
 ```bash
