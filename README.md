@@ -1,10 +1,9 @@
 > [!CAUTION]
-> This project is currently at an experimental stage and is not recommended for production applications and/or Mainnet applications.
+> This project is currently at an experimental stage and is not recommended for production applications and/or Mainnet applications. The API endpoints currently don't support any type of authentication, so all API endpoints will respond to unauthenticated requests. Use with caution!
 
-> [!WARNING]
-> The API endpoints currently don't support any type of authentication, so all API endpoints will respond to unauthenticated requests. Use with caution!
 
 # Soroban2API
+
 This project 
 
 
