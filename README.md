@@ -18,8 +18,7 @@ It's written in Rust with axum and comes with three example contracts: hello, po
 ### Use Cases
 Exposing Soroban smart contract functions as REST API endpoints makes integration easy, regardless of calls are made from web applications, mobile applications or even from CLI-based applications. The SDKs will always provide deeper integrations, but not all programming languages are supported with a SDK and for some applications a REST API integration is more convenient. 
 
-#### AI Agents
-Being able to call Soroban smart contract functions as REST APIs makes integration with AI agents a lot easier. A part of this project is an MCP server that plugs into Claude, and with it installed, you can query payments and account balances just by prompting Claude. See more in the MCP section of this README. 
+**AI Agents**: Being able to call Soroban smart contract functions as REST APIs makes integration with AI agents a lot easier. A part of this project is an MCP server that plugs into Claude, and with it installed, you can query payments and account balances just by prompting Claude. See more in the MCP section of this README. 
 
 
 ## Demo
