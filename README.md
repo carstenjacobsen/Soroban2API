@@ -38,7 +38,7 @@ These are the endpoints generated from the `payments` smart contract:
 Send a payment to your testnet account. For security and liability reasons the smart contract will only allow the contract signer address in this demo. 
 
 ```bash
-curl -X POST https://soroban2api-885646211652.us-west1.run.app/payments \
+$ curl -X POST https://soroban2api-885646211652.us-west1.run.app/payments \
   -d '{"to": <YOUR-TESTNET-ADDRESS>, "from": "GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4", "amount": 150000000, "memo": "Test Payment #1"}' 
 
 3     // Payment ID
@@ -46,21 +46,21 @@ curl -X POST https://soroban2api-885646211652.us-west1.run.app/payments \
 
 Get all payments:
 ```bash
-curl -X GET https://soroban2api-885646211652.us-west1.run.app/payments
+$ curl -X GET https://soroban2api-885646211652.us-west1.run.app/payments
 
 {"payments":[{"amount":150000000,"from":"GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4","id":3,"ledger":6311804,"memo":"Test Payment #1","timestamp":1797582675,"to":"GCEY52EMPT6XLA5XBNK5ZWRN76MHGZXRDUSUIJOBT3DCMCDR7ZBBS4JN"}, ...],"total":3}
 ```
 
 Get the payment details for a specific payment ID (in this case ID = 3):
 ```bash
-curl -X GET https://soroban2api-885646211652.us-west1.run.app/payments/3
+$ curl -X GET https://soroban2api-885646211652.us-west1.run.app/payments/3
 
 {"amount":150000000,"from":"GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4","id":3,"ledger":6311804,"memo":"Test Payment #1","timestamp":1797582675,"to":"GCEY..."}
 ```  
 
 Get the balance of an account (G- or C-address):
 ```bash
-curl -X GET https://soroban2api-885646211652.us-west1.run.app/balance/GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4
+$ curl -X GET https://soroban2api-885646211652.us-west1.run.app/balance/GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4
 
 {"account":"GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4","stroops":99061720511,"xlm":"9906.1720511"}
 ```
@@ -77,15 +77,26 @@ Adding `contractmeta!()` to the smart contract will not impact performance or fu
 ### How to use
 
 
+### Example
+This is a simple example of how the Hello World function `hello()` can be exposed as a `GET` endpoint with `to` as a parameter - e.g. `/hello/there`:
+
 ```rust
 contractmeta!(key = "hello/:to", val = "GET");
 
-pub fn hello(env: Env, to: Symbol) -> Vec<Symbol> {
-    vec![&env, symbol_short!("Hello"), to]
+pub fn hello(env: Env, to: String) -> Vec<String> {
+    vec![&env, String::from_str(&env, "Hello"), to]
 }
 ```
 
-```
+
+
+
+
+
+
+Test:
+
+```bash
 $ curl localhost:8080/hello/there
 ["Hello","there"]
 ```
