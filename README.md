@@ -31,10 +31,11 @@ serves them.
 
 Adding `contractmeta!()` to the smart contract will not impact performance or functionality, and it provides full control over which functions are exposed as API endpoints, and how. It also makes Soroban2API fully agnostic with no endpoint configuration needed.
 
-### 1.1. How to use
+### 1.1. How to deploy
+Deploying Soroban2API is a three step process. First add `contractmeta!()` to the smart contract, then set the signer address and the smart contract C-address or hash, and then run Soroban2API with `cargo run`.
 
+**Add `contractmeta!()`**
 
-### 1.2. Example
 This is a simple example of how the Hello World function `hello()` can be exposed as a `GET` endpoint with `to` as a parameter - e.g. `/hello/there`:
 
 ```rust
@@ -43,6 +44,16 @@ contractmeta!(key = "hello/:to", val = "GET");
 pub fn hello(env: Env, to: String) -> Vec<String> {
     vec![&env, String::from_str(&env, "Hello"), to]
 }
+```
+
+**Set environment variables**
+Set the signing address, this is also the address that the `payments` example contract will transfer funds in XLM from. Also set the C-address or the hash of the smart contract you want to use.
+
+```bash
+cp .env.example .env && chmod 600 .env
+# in .env:
+SOROBAN2API_SOURCE_SECRET=S...        (stellar keys secret my-key)
+CONTRACT_ADDRESS_OR_HASH=C...
 ```
 
 
