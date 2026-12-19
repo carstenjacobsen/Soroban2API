@@ -149,10 +149,23 @@ $ curl -X GET https://soroban2api-885646211652.us-west1.run.app/balance/GC5LUKNZ
 {"account":"GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4","stroops":99061720511,"xlm":"9906.1720511"}
 ```
 
-## 2. Demo MCP Server
-A demo MCP server is included in this project, and it's based on the `payment` demo contract. Soroban2API does not depend on the MCP server, it's just included for demo purposes and to show how easy it is to connect Soroban smart contract functions to LLMs through Soroban2API. 
+## 3. Demo MCP Server
+A demo MCP server is included in this project, and it's based on the `payment` demo contract. Soroban2API does not depend on the MCP server, the server is just included for demo purposes and to show how easy it is to connect Soroban smart contract functions to your AI workflows through Soroban2API. In this example you can connect the MCP server to Claude and query payments and balances directly in Claude. 
 
-The idea is to plug the `payments` smart contract into Claude through Soroban2API, and query payments and balances directly in Claude. 
+### 3.1. Setup
+The setup instructions are only covering running everything locally, both Soroban2API and the MCP server.
 
-### 2.1. How to use
+First, clone the repository and navigate to the MCP directory, and then build the MCP server:
+```bash
+npm install
+npm run build
+```
+
+Start Soroban2API on the `payments` contract (or your own contract) and leave it
+running:
+
+```bash
+cd ../Soroban2API
+CONTRACT_ADDRESS_OR_HASH=CB5KOXH27PTVZ6H76SXGP2WWXIELZYD6MRT3ZJNN5F6VKHW5KGTEPTI7 cargo run
+```
 
