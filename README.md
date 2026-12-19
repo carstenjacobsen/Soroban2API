@@ -58,7 +58,7 @@ SOROBAN2API_SOURCE_SECRET=S...        (stellar keys secret my-key)
 CONTRACT_ADDRESS_OR_HASH=C...
 ```
 
-## 1.3. Deploy with Cargo
+### 1.3. Deploy with Cargo
 To run Soroban2API locally, navigate to the root of the project and run this command:
 
 ```bash
