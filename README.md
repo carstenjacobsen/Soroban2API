@@ -31,11 +31,9 @@ serves them.
 
 Adding `contractmeta!()` to the smart contract will not impact performance or functionality, and it provides full control over which functions are exposed as API endpoints, and how. It also makes Soroban2API fully agnostic with no endpoint configuration needed.
 
-### 1.1. How to deploy
 Deploying Soroban2API is a three step process. First add `contractmeta!()` to the smart contract, then set the signer address and the smart contract C-address or hash, and then run Soroban2API with `cargo run`, use the docker version or deploy it to your favorite host.
 
-**1.1.1. Add `contractmeta!()`**
-
+### 1.1. Add `contractmeta!()`
 This is a simple example of how the Hello World function `hello()` can be exposed as a `GET` endpoint with `to` as a parameter - e.g. `/hello/there`:
 
 ```rust
@@ -46,8 +44,7 @@ pub fn hello(env: Env, to: String) -> Vec<String> {
 }
 ```
 
-**1.1.2. Set environment variables**
-
+### 1.2. Set environment variables
 Set the signing address (you can setup one [here](https://lab.stellar.org/account/create)), this is also the address that the `payments` example contract will transfer funds in XLM from. Also set the C-address or the hash of the smart contract you want to use. If you want to use one of the deployed contracts in this repo, feel free to do so, they are all deployed on testnet:
 
 - **payments**: CD5W5SMG5TSXFLPLX5ATHDFF7FZSTCDVNLKFB5U3HYF6M2U6F4DWBT5I
@@ -61,8 +58,7 @@ SOROBAN2API_SOURCE_SECRET=S...        (stellar keys secret my-key)
 CONTRACT_ADDRESS_OR_HASH=C...
 ```
 
-**1.1.3. Deploy application**
-
+## 1.3. Deploy with Cargo
 To run Soroban2API locally, navigate to the root of the project and run this command:
 
 ```bash
@@ -77,6 +73,7 @@ $ curl localhost:8080/hello/there
 ["Hello","there"]
 ```
 
+## 1.4. Deploy with Docker
 The [`Dockerfile`](Dockerfile) builds a small image (about 60 MB) from a
 distroless base. It has no shell and runs as an unprivileged user.
 
