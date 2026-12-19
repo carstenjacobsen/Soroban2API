@@ -150,22 +150,43 @@ $ curl -X GET https://soroban2api-885646211652.us-west1.run.app/balance/GC5LUKNZ
 ```
 
 ## 3. Demo MCP Server
-A demo MCP server is included in this project, and it's based on the `payment` demo contract. Soroban2API does not depend on the MCP server, the server is just included for demo purposes and to show how easy it is to connect Soroban smart contract functions to your AI workflows through Soroban2API. In this example you can connect the MCP server to Claude and query payments and balances directly in Claude. 
+A demo MCP server is included in this project, and it's based on the `payment` demo contract. Soroban2API does not depend on the MCP server, the server is just included for demo purposes and to show how easy it is to connect Soroban smart contract functions to your AI workflows through Soroban2API. For more information about the MCP server, see the `README.md` file in the MCP directory. 
 
-### 3.1. Setup
-The setup instructions are only covering running everything locally, both Soroban2API and the MCP server.
+In this example you can connect the MCP server to Claude and query payments and balances directly in Claude - please note Claude will reject attempts to send a new payment, this is not an error in neither Soroban2API or the MCP server. The setup instructions are only covering running everything locally, both Soroban2API and the MCP server. 
 
-First, clone the repository and navigate to the MCP directory, and then build the MCP server:
+### 3.1. Start Soroban2API
+If not already running, start Soroban2API on the `payments` contract (or your own contract) and leave it
+running:
+```bash
+cd ../Soroban2API
+CONTRACT_ADDRESS_OR_HASH=CB5KOXH27PTVZ6H76SXGP2WWXIELZYD6MRT3ZJNN5F6VKHW5KGTEPTI7 cargo run
+```
+
+### 3.2 Build and run server
+From the MCP directory, build and run the MCP server:
 ```bash
 npm install
 npm run build
 ```
 
-Start Soroban2API on the `payments` contract (or your own contract) and leave it
-running:
+### 3.3. Add to Claude Desktop
+Modify the `claude_desktop_config.json` file and add the MCP server. If you are using a Mac, the file is located in `~/Library/Application Support/Claude/claude_desktop_config.json`.
 
-```bash
-cd ../Soroban2API
-CONTRACT_ADDRESS_OR_HASH=CB5KOXH27PTVZ6H76SXGP2WWXIELZYD6MRT3ZJNN5F6VKHW5KGTEPTI7 cargo run
+```json
+{
+  "mcpServers": {
+    "soroban2api": {
+      "command": "node",
+      "args": ["<YOUR-PROJECT-DIRECTORY>/MCP/dist/index.js"],
+      "env": { "SOROBAN2API_URL": "http://127.0.0.1:8080" }
+    }
+  }
+}
 ```
+Then quit Claude Desktop with Cmd+Q and reopen it.
+
+### 3.4. 
+
+
+
 
