@@ -185,7 +185,17 @@ Modify the `claude_desktop_config.json` file and add the MCP server. If you are 
 ```
 Then quit Claude Desktop with Cmd+Q and reopen it.
 
-### 3.4. 
+### 3.4. Try it out!
+With the Soroban2API and the MCP server running, and Claude configured to use the MCP server, payments and balances can be prompted directly in Claude. Examples:
+
+- "What's my XLM balance?"
+- "Show all payments"
+- "Show my last 2 payments"
+
+| "Show the signer XLM balance" | "List all transactions" |
+| :-----------: | :-----------: |
+| Header | Title |
+
 
 
 
