@@ -105,18 +105,10 @@ docker run -d --name soroban2api \
 * `GET /_routes` makes a good health check.
 
 
-
-## 2. MCP
-
-
-### 2.1. How to use
-
-
-
-## 3. Demo
+## 2. Live Demo
 Soroban2API is deployed with the `payments` demo contract as a serverless instance on Google Cloud for demo purposes. The endpoint is `https://soroban2api-885646211652.us-west1.run.app`. You can make requests with Postman, other API tools or using CURL. 
 
-### Endpoints
+### 2.1. Endpoints
 These are the endpoints generated from the `payments` smart contract:
 
 | Route | Contract Function | Description |
@@ -126,8 +118,8 @@ These are the endpoints generated from the `payments` smart contract:
 | GET /payments/:id | get_payment(id) | Returns one payment. |
 | GET /balance/:account | balance(account) | Returns the balance in stroops and as an XLM string, e.g. "9992.9064375". |
 
-### CURL Example Requests
-Send a payment to your testnet account. For security and liability reasons the smart contract will only allow the contract signer address in this demo. 
+### 2.2. CURL Example Requests
+Send a payment to your testnet account. For security and liability reasons the smart contract will only allow the contract signer address to be the sender in this demo. 
 
 ```bash
 $ curl -X POST https://soroban2api-885646211652.us-west1.run.app/payments \
@@ -157,5 +149,10 @@ $ curl -X GET https://soroban2api-885646211652.us-west1.run.app/balance/GC5LUKNZ
 {"account":"GC5LUKNZQETZ4HC67HZDXFCIVYAOSTTKYWNXIWFXIWNSFTUBE5ZXBUH4","stroops":99061720511,"xlm":"9906.1720511"}
 ```
 
+## 2. Demo MCP Server
+A demo MCP server is included in this project, and it's based on the `payment` demo contract. Soroban2API does not depend on the MCP server, it's just included for demo purposes and to show how easy it is to connect Soroban smart contract functions to LLMs through Soroban2API. 
 
+The idea is to plug the `payments` smart contract into Claude through Soroban2API, and query payments and balances directly in Claude. 
+
+### 2.1. How to use
 
