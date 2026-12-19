@@ -77,7 +77,35 @@ $ curl localhost:8080/hello/there
 ["Hello","there"]
 ```
 
+The [`Dockerfile`](Dockerfile) builds a small image (about 60 MB) from a
+distroless base. It has no shell and runs as an unprivileged user.
 
+```bash
+docker build -t soroban2api .
+```
+
+Configuration is the same `.env` file. Mount it **read-only** at `/app/.env`;
+it is never copied into the image (`.dockerignore` excludes it):
+
+```bash
+docker run -d --name soroban2api \
+  --user "$(id -u):$(id -g)" \
+  -p 8080:8080 \
+  -v "$PWD/.env:/app/.env:ro" \
+  soroban2api
+```
+
+* `--user "$(id -u):$(id -g)"` runs the container as you, so it can read a
+  `.env` that only you can read (`chmod 600`). Without it, the image's default
+  user (UID 65532) can't open the file on Linux hosts.
+* The image sets `SOROBAN2API_LISTEN=0.0.0.0:8080`, so it listens on all
+  interfaces inside the container. Publish another host port with `-p 9000:8080`.
+  Use `-p 127.0.0.1:8080:8080` to keep it reachable only from this machine.
+* Non-secret settings can also be passed with `-e`, which overrides `.env`.
+  For example, `-e CONTRACT_ADDRESS_OR_HASH=C...` serves another contract.
+  The signing key is still read only from the mounted `.env`. Without that
+  file, the container runs read-only and write routes answer `501`.
+* `GET /_routes` makes a good health check.
 
 
 
