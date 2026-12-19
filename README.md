@@ -61,16 +61,19 @@ SOROBAN2API_SOURCE_SECRET=S...        (stellar keys secret my-key)
 CONTRACT_ADDRESS_OR_HASH=C...
 ```
 
-**1.1.3. 
+**1.1.3. Deploy application**
 
+To run Soroban2API locally, navigate to the root of the project and run this command:
 
+```bash
+cargo run
+```
 
-
-
-Test:
+Soroban2API is now running on http://localhost:8080 and you can make requests to the endpoints. If you set `CONTRACT_ADDRESS_OR_HASH` to the `hello` smart contract, run this test:
 
 ```bash
 $ curl localhost:8080/hello/there
+
 ["Hello","there"]
 ```
 
