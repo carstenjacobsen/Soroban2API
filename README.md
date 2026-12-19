@@ -73,7 +73,7 @@ $ curl localhost:8080/hello/there
 ["Hello","there"]
 ```
 
-## 1.4. Deploy with Docker
+### 1.4. Deploy with Docker
 The [`Dockerfile`](Dockerfile) builds a small image (about 60 MB) from a
 distroless base. It has no shell and runs as an unprivileged user.
 
