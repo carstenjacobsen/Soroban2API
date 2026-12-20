@@ -194,7 +194,7 @@ With the Soroban2API and the MCP server running, and Claude configured to use th
 
 | "Show the signer XLM balance" | "List all transactions" |
 | :-----------: | :-----------: |
-| <img src="images/balance.png" width="300"> | <img src="images/payments.png" width="300"> |
+| <img src="images/balance.png" width="400"> | <img src="images/payments.png" width="400"> |
 
 
 
