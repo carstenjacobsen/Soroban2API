@@ -196,7 +196,16 @@ With the Soroban2API and the MCP server running, and Claude configured to use th
 | :-----------: | :-----------: |
 | <img src="images/balance.png" width="400"> | <img src="images/payments.png" width="400"> |
 
+## 4. Limitations
+Please use this project with caution, it has not been thoroughly testes and is not considered feature complete. Below are some of the next features I would like to work on.
 
+| Priority | Topic | Description |
+| :-----------: | :----------- | :----------- |
+| 1 | Authorization | Currently anyone can make a request, since Soroban2API doesn't support authorization of requests. An authorization method should be implemented. |
+| 2 | Signers | In the demo only the service's account can sign transactions, and to be truly valuable, callers must be able to sign transactions. |
+| 3 | Scalability | Increase throughput by allowing transactions to run in parallel, currently requests wait for one to complete before submitting the next request. |
+| 4 | Auto Update | If a Soroban smart contract is updated, the APIs will not update unless Soroban2API is restarted. There should be a mechanism that detects when a WASM has been updated. | 
+| 5 | OpenAPI | Generate OpenAPI spec from the API mapping to make it easier to integrate with other services. | 
 
 
 
