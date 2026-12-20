@@ -23,14 +23,12 @@ use contract::{ContractInfo, Target};
 
 #[derive(Parser)]
 #[command(version, about)]
+#[command(after_help = "The contract to serve is set by CONTRACT_ADDRESS_OR_HASH in .env:\n\
+    a contract address (C...), a WASM hash (hex) or a contract ID (hex).\n\
+    With a WASM hash, endpoints are served per contract at /{contract}/...")]
 struct Args {
-    /// Contract address (C...), WASM hash (hex), or contract ID (hex).
-    /// With a WASM hash, endpoints are served per contract at /{contract}/...
-    #[arg(env = "SOROBAN2API_TARGET", required_unless_present = "wasm")]
-    target: Option<String>,
-
     /// Read the WASM from a local file instead of the network
-    /// (TARGET, if given, must then be the contract address to call).
+    /// (CONTRACT_ADDRESS_OR_HASH, if set, must then be the contract address to call).
     #[arg(long, env = "SOROBAN2API_WASM")]
     wasm: Option<PathBuf>,
 
@@ -47,9 +45,12 @@ struct Args {
 /// environment, so it can't leak in from a shell profile or CI variable.
 const SECRET_VAR: &str = "SOROBAN2API_SOURCE_SECRET";
 const ENV_FILE: &str = ".env";
+/// The contract to serve, set in `.env`.
+const TARGET_VAR: &str = "CONTRACT_ADDRESS_OR_HASH";
 
-/// Loads `./.env`. Its other `SOROBAN2API_*` settings act like environment
-/// variables (real ones take precedence); the signing key is returned.
+/// Loads `./.env`. Its other settings (`CONTRACT_ADDRESS_OR_HASH`,
+/// `SOROBAN2API_*`) act like environment variables (real ones take
+/// precedence); the signing key is returned.
 fn load_env_file() -> Result<Option<String>> {
     if std::env::var_os(SECRET_VAR).is_some() {
         tracing::warn!("ignoring {SECRET_VAR} from the environment; put it in {ENV_FILE} instead");
@@ -60,9 +61,15 @@ fn load_env_file() -> Result<Option<String>> {
     }
     #[cfg(unix)]
     {
-        use std::os::unix::fs::PermissionsExt;
-        let mode = std::fs::metadata(path)?.permissions().mode();
-        if mode & 0o077 != 0 {
+        use std::os::unix::fs::MetadataExt;
+        let meta = std::fs::metadata(path)?;
+        // Only actionable for a file we own and can change. Mounted secrets
+        // (Docker, Cloud Run, Kubernetes) are read-only, e.g. 0444, so skip
+        // files without the owner-write bit.
+        // SAFETY: getuid() has no preconditions and cannot fail.
+        let ours = meta.uid() == unsafe { libc::getuid() };
+        let editable = meta.mode() & 0o200 != 0;
+        if ours && editable && meta.mode() & 0o077 != 0 {
             tracing::warn!("{ENV_FILE} is readable by other users; run `chmod 600 {ENV_FILE}`");
         }
     }
@@ -101,16 +108,23 @@ async fn run(args: Args, secret: Option<String>) -> Result<()> {
         None => tracing::info!("read-only: no {SECRET_VAR} in {ENV_FILE}, so non-GET routes answer 501"),
     }
 
-    let (target, wasm) = match &args.wasm {
-        Some(path) => {
+    let configured = std::env::var(TARGET_VAR).ok().filter(|v| !v.trim().is_empty());
+    let (target, wasm) = match (&args.wasm, configured) {
+        (Some(path), configured) => {
             let wasm = std::fs::read(path).with_context(|| format!("reading {}", path.display()))?;
-            let target = match &args.target {
-                Some(c) => Target::Contract(contract::parse_contract_id(c)?),
+            let target = match configured {
+                Some(c) => Target::Contract(contract::parse_contract_id(&c).with_context(|| format!("{TARGET_VAR} in {ENV_FILE}"))?),
                 None => Target::Wasm,
             };
             (target, wasm)
         }
-        None => contract::load_from_network(&rpc, args.target.as_deref().unwrap()).await?,
+        (None, Some(input)) => contract::load_from_network(&rpc, &input)
+            .await
+            .with_context(|| format!("loading {TARGET_VAR}={input}"))?,
+        (None, None) => bail!(
+            "no contract to serve: set {TARGET_VAR} in {ENV_FILE} to a contract address (C...) or WASM hash \
+             (see .env.example)"
+        ),
     };
 
     let info = ContractInfo::from_wasm(&wasm)?;

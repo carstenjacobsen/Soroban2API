@@ -18,6 +18,8 @@ contractmeta!(key = "GET /payments/:id", val = "get_payment");
 contractmeta!(key = "GET /balance/:account", val = "balance");
 
 const STROOPS_PER_XLM: i128 = 10_000_000;
+/// Most a single payment can send: 100 XLM. Hardcoded, since this is a demo.
+pub const MAX_AMOUNT: i128 = 10 * STROOPS_PER_XLM;
 const MAX_MEMO_LEN: u32 = 64;
 const DEFAULT_PAGE: u32 = 20;
 const MAX_PAGE: u32 = 50;
@@ -39,6 +41,8 @@ pub enum PaymentError {
     InsufficientBalance = 4,
     /// No payment with this id.
     NotFound = 5,
+    /// A payment can send at most 100 XLM (1,000,000,000 stroops).
+    AmountTooLarge = 6,
 }
 
 #[contracttype]
@@ -99,12 +103,16 @@ impl PaymentsContract {
         env.storage().instance().set(&DataKey::Xlm, &xlm);
     }
 
-    /// Sends `amount` stroops of XLM from `from` to `to` (a G... or C...
-    /// address) and records the payment. Returns the payment id.
+    /// Sends `amount` stroops of XLM (at most [`MAX_AMOUNT`], 100 XLM) from
+    /// `from` to `to` (a G... or C... address) and records the payment.
+    /// Returns the payment id.
     pub fn send(env: Env, from: Address, to: Address, amount: i128, memo: Option<String>) -> u32 {
         from.require_auth();
         if amount <= 0 {
             panic_with_error!(&env, PaymentError::InvalidAmount);
+        }
+        if amount > MAX_AMOUNT {
+            panic_with_error!(&env, PaymentError::AmountTooLarge);
         }
         if from == to {
             panic_with_error!(&env, PaymentError::SelfPayment);

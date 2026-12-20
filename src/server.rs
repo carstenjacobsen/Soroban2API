@@ -222,7 +222,8 @@ async fn call(
         CallError::NotConfigured => error(
             StatusCode::NOT_IMPLEMENTED,
             format!(
-                "{} {} writes on-chain; set SOROBAN2API_SOURCE_SECRET in .env and restart Soroban2API to enable it",
+                "{} {} writes on-chain; set SOROBAN2API_SOURCE_SECRET in .env and restart Soroban2API to enable it \
+                 (an environment variable of that name is ignored; in a container, mount the .env file at /app/.env)",
                 route.method, route.path
             ),
         ),
@@ -550,8 +551,12 @@ mod tests {
         assert_eq!(send(&app, "GET", "/payments/2", None).await.1["amount"], 5);
 
         // Contract errors by name.
-        let (status, err) = send(&app, "POST", "/payments", Some(json!({ "from": "signer", "to": bob, "amount": "5000000000" }))).await;
-        assert_eq!((status, err["error"].as_str()), (StatusCode::UNPROCESSABLE_ENTITY, Some("InsufficientBalance")));
+        // Over the contract's 100 XLM limit, then under it but over the remaining 97.4999995 XLM.
+        let (status, err) = send(&app, "POST", "/payments", Some(json!({ "from": "signer", "to": bob, "amount": "1000000001" }))).await;
+        assert_eq!((status, err["error"].as_str()), (StatusCode::UNPROCESSABLE_ENTITY, Some("AmountTooLarge")));
+        assert_eq!(err["message"], "A payment can send at most 100 XLM (1,000,000,000 stroops).");
+        let (_, err) = send(&app, "POST", "/payments", Some(json!({ "from": "signer", "to": bob, "amount": 980_000_000 }))).await;
+        assert_eq!(err["error"], "InsufficientBalance");
         let (_, err) = send(&app, "POST", "/payments", Some(json!({ "from": "signer", "to": "signer", "amount": 1 }))).await;
         assert_eq!(err["error"], "SelfPayment");
         assert_eq!(send(&app, "GET", "/payments/9", None).await.1["error"], "NotFound");

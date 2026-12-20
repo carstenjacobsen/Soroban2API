@@ -21,7 +21,7 @@ fn setup() -> Setup {
     let id = env.register(PaymentsContract, (xlm.clone(),));
     let client = PaymentsContractClient::new(&env, &id);
     let (alice, bob) = (Address::generate(&env), Address::generate(&env));
-    StellarAssetClient::new(&env, &xlm).mint(&alice, &(100 * STROOPS_PER_XLM));
+    StellarAssetClient::new(&env, &xlm).mint(&alice, &(500 * STROOPS_PER_XLM));
     Setup { env, client, alice, bob }
 }
 
@@ -33,7 +33,7 @@ fn send_moves_xlm_and_records_payment() {
     assert_eq!(id, 1);
     // send() required the sender's authorization (env.auths() covers the last call only).
     assert_eq!(env.auths()[0].0, alice);
-    assert_eq!(client.balance(&alice).stroops, 975_000_000);
+    assert_eq!(client.balance(&alice).stroops, 4_975_000_000);
     assert_eq!(client.balance(&bob).xlm, String::from_str(&env, "2.5"));
 
     let p = client.get_payment(&1);
@@ -64,11 +64,14 @@ fn errors() {
     assert_eq!(client.try_send(&alice, &alice, &1, &None).unwrap_err(), err(PaymentError::SelfPayment));
     let long = String::from_str(&env, &"x".repeat(65));
     assert_eq!(client.try_send(&alice, &bob, &1, &Some(long)).unwrap_err(), err(PaymentError::MemoTooLong));
-    assert_eq!(
-        client.try_send(&alice, &bob, &(101 * STROOPS_PER_XLM), &None).unwrap_err(),
-        err(PaymentError::InsufficientBalance)
-    );
-    assert_eq!(client.try_get_payment(&1).unwrap_err(), err(PaymentError::NotFound));
+    // Exactly the limit is fine; one stroop more is refused.
+    client.send(&alice, &bob, &MAX_AMOUNT, &None);
+    assert_eq!(client.try_send(&alice, &bob, &(MAX_AMOUNT + 1), &None).unwrap_err(), err(PaymentError::AmountTooLarge));
+    // The limit is checked before the balance.
+    let poor = Address::generate(&env);
+    assert_eq!(client.try_send(&poor, &bob, &(MAX_AMOUNT + 1), &None).unwrap_err(), err(PaymentError::AmountTooLarge));
+    assert_eq!(client.try_send(&poor, &bob, &1, &None).unwrap_err(), err(PaymentError::InsufficientBalance));
+    assert_eq!(client.try_get_payment(&99).unwrap_err(), err(PaymentError::NotFound));
 }
 
 #[test]

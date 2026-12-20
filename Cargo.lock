@@ -2481,6 +2481,7 @@ dependencies = [
  "ed25519-dalek",
  "hex",
  "http-body-util",
+ "libc",
  "reqwest",
  "serde",
  "serde_json",
