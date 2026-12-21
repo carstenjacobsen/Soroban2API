@@ -197,7 +197,7 @@ With the Soroban2API and the MCP server running, and Claude configured to use th
 | <img src="images/balance.png" width="400"> | <img src="images/payments.png" width="400"> |
 
 ## 4. Limitations
-Please use this project with caution, it has not been thoroughly testes and is not considered feature complete. Below are some of the next features I would like to work on.
+Please use this project with caution, it has not been thoroughly testes and is not considered feature complete. Some of the limitations are listed below, which are also the top priorities for upcoming upgrades.
 
 | Priority | Topic | Description |
 | :-----------: | :----------- | :----------- |
