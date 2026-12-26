@@ -1,7 +1,7 @@
 > [!CAUTION]
 > This project is currently at an experimental stage and is not recommended for production applications and/or Mainnet applications. The API endpoints currently don't support any type of authentication, so all API endpoints will respond to unauthenticated requests. Use with caution!
 
-<div align="center"><img src="images/Soroban2API_logo.png" width="300"></div>
+<div align="center"><img src="images/Soroban2API_logo.png" width="200"></div>
 
 # Soroban2API
 Soroban2API turns any Stellar Soroban smart contract into a REST API without extra glue code.
