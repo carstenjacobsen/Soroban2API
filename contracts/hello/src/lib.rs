@@ -3,9 +3,9 @@ use soroban_sdk::{contract, contractimpl, contractmeta, symbol_short, vec, Env, 
 
 // Soroban2API routes. The first path segment names the function;
 // `:name` segments bind the argument of the same name.
-contractmeta!(key = "hello/:to", val = "GET"); //   GET /hello/:to -> hello(to)
-contractmeta!(key = "set/:key", val = "POST"); //   POST /set/:key {"value": "..."} -> set(key, value)
-contractmeta!(key = "get/:key", val = "GET"); //    GET /get/:key -> get(key)
+contractmeta!(key = "GET hello/:to", val = "hello"); //   GET /hello/:to -> hello(to)
+contractmeta!(key = "POST set/:key", val = "set"); //   POST /set/:key {"value": "..."} -> set(key, value)
+contractmeta!(key = "GET get/:key", val = "get"); //    GET /get/:key -> get(key)
 
 /// Keep stored values alive for about 30 days (5s ledgers) after each write.
 const TTL_THRESHOLD: u32 = 100_000;
